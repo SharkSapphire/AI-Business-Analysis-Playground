@@ -1,17 +1,85 @@
 # AI Business Analytics Playground
 
-AI经营分析实践平台
+> 探索 AI 如何成为经营分析师的第二大脑。
 
-A personal open-source project exploring how AI can augment business analytics.
+这是一个面向真实经营分析场景的个人实践项目。项目以模拟业务数据为基础，将经营分析方法沉淀为可复用的 Skills，并通过 Workflows 组合成可验证的端到端案例。
 
-探索AI如何推动经营分析的个人项目
+当前重点不是展示一个已经成熟的 AI 产品，而是回答：
 
-Topics include:
+> AI 如何参与“指标监控 → 异常发现 → 根因分析 → 经营洞察 → 决策支持”的完整工作流？
 
-- KPI Monitoring
-- Business Diagnosis
-- Root Cause Analysis
-- AI Reporting
-- SQL Generation
-- Data Storytelling
-- Business Insights
+## 当前案例
+
+### Case 01：经营日报与异常诊断
+
+面向经营负责人每日晨会，围绕 2025-08-15 支付系统故障，完成核心指标监控、异常识别、指标树下钻和任务分解。
+
+当前已完成：
+
+- 12 张模拟业务数据表及跨表质量校验
+- 收入、转化、退款、支付失败与营销 ROI 等指标口径
+- 规则驱动的经营日报 MVP
+- 支付故障的人工分析标准答案
+
+当前正在实现：异常检测与指标树下钻，并为后续 LLM 表达层提供结构化诊断结果。
+
+[查看案例](cases/case01_daily_diagnosis/README.md) · [查看示例日报](data/processed/reports/2025-08-15.md) · [查看路线图](docs/ROADMAP.md)
+
+## 项目结构
+
+```text
+Cases       业务场景与可验证成果：要解决什么问题？
+Methods     经营分析方法论：为什么这样分析？
+Skills      可复用分析能力：如何稳定完成一个专业任务？
+Workflows   能力编排：多个步骤如何完成端到端任务？
+
+Data        模拟业务事实与加工结果
+Src         数据生成和分析代码
+Docs        项目定位、口径、模型、架构与路线图
+```
+
+四个内容层之间的关系是：
+
+```text
+Methods（方法论）
+    ↓ 沉淀为
+Skills（可复用能力）
+    ↓ 组合成
+Workflows（确定性流程）
+    ↓ 在具体场景中验证
+Cases（业务案例）
+```
+
+Agent 与 Harness 是后续工程演进方向：Agent 具有自主能力，根据情境选择 Skill 和路径；Harness 负责上下文、权限、日志、重试和评估等运行保障，确保Agent的运行。项目尚未实现这些能力，未明确具体使用场景，当前不将列入路径目标。
+
+## 已沉淀内容
+
+| 层次 | 当前内容 | 状态 |
+| --- | --- | --- |
+| Case | 经营日报与异常诊断 | 进行中 |
+| Method | 指标树驱动的异常诊断 | 已形成第一版 |
+| Skill | 核心指标异常识别 | 规则版待实现 |
+| Skill | 指标树下钻诊断 | 设计完成，待实现 |
+| Workflow | 经营日报与异常诊断 | 规则版 V1 已实现，V2 进行中 |
+
+## 业务与工程原则
+
+- **Business First**：先明确业务问题和指标口径，再设计数据与代码。
+- **证据分级**：区分事实、推断与待验证假设，业务事件不能替代链路证据。
+- **可验证**：每个案例包含预期结论或人工标准答案。
+- **可复用**：把分析 SOP 沉淀为 Method、Skill 和 Workflow，而不是一次性 Prompt。
+- **渐进式 AI**：先用确定性规则建立分析基线，再接入 LLM 表达和 Agent 决策。
+
+## 文档导航
+
+- [项目定位](docs/PROJECT.md)
+- [项目架构](docs/ARCHITECTURE.md)
+- [路线图](docs/ROADMAP.md)
+- [指标口径](docs/METRICS.md)
+- [数据模型](docs/DATA_MODEL.md)
+- [当前任务](docs/TODAY.md)
+- [开发协作规范](docs/DEVELOPMENT.md)
+
+## 项目状态
+
+项目处于早期迭代阶段。当前优先完成 Case 01 的规则版诊断闭环，再评估 LLM、Agent 与 Harness 的必要性和实现方式。
